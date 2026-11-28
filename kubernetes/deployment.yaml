@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: balloon-store
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: balloon-store
+
+  template:
+    metadata:
+      labels:
+        app: balloon-store
+
+    spec:
+      containers:
+        - name: balloon-store
+          image: 294327209368.dkr.ecr.us-east-1.amazonaws.com/balloon-store:latest
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 3000
+
+          envFrom:
+            - secretRef:
+                name: balloon-store-env
+
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
